@@ -1,0 +1,30 @@
+استضافة Energy Clan مع MySQL و PHP
+====================================
+
+1) قاعدة البيانات (HeidiSQL أو phpMyAdmin)
+   - أنشئ قاعدة باسم energy_clan (أو استورد database/schema.sql كاملاً).
+   - الملف ينشئ الجداول والرتب الافتراضية.
+
+2) الإعداد api/config.sample.php
+   - انسخه إلى api/config.php وعدّل host / user / pass / name.
+   - أو اترك config.sample.php فقط واستخدم متغيرات البيئة ENERGY_DB_* (انظر docker-compose.yml).
+
+3) الخادم
+   - ارفع المجلد كاملاً إلى استضافة تدعم PHP 8+ و MySQL.
+   - جذر الموقع يجب أن يشير إلى المجلد الذي يحتوي index.html و مجلد api/.
+   - فعّل HTTPS لحماية كلمات المرور عند تسجيل الدخول.
+
+4) التحقق
+   - افتح الموقع في المتصفح؛ يجب أن يحمّل app.js ويتصل بـ api/index.php?action=state
+   - إن نجح الاتصال تُستخدم قاعدة البيانات تلقائياً؛ وإلا يُستخدم التخزين المحلي (localStorage) مثل فتح index.html مباشرة من القرص.
+
+5) Docker (تجربة محلية)
+   - انسخ api/config.docker.php إلى api/config.php (مرة واحدة).
+   - نفّذ: docker compose up --build
+   - الموقع: http://localhost:8080
+   - HeidiSQL: 127.0.0.1 المنفذ 3306، مستخدم root، كلمة المرور energy_clan_root
+   - ملاحظة: متغيرات ENERGY_DB_* في docker-compose قد لا تصل إلى PHP عبر Apache؛ لذلك الأفضل ملف config.php كما فوق.
+
+6) ملاحظة أمان
+   - كلمات المرور تُخزَّن بـ password_hash في PHP (لا تُقارن بـ SHA-256 في المتصفح).
+   - الحسابات القديمة من localStorage لا تُنقل تلقائياً؛ سجّل من جديد على السيرفر أو أضف الأعضاء يدوياً.
