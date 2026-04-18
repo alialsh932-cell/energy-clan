@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Energy Esport — Clan</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <div id="auth-overlay" class="auth-overlay">
+    <div class="auth-card card">
+      <div class="auth-brand">
+        <p class="auth-brand-en" dir="ltr">Energy Esport</p>
+        <p class="auth-brand-ar">تسجيل الدخول أو إنشاء حساب</p>
+      </div>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-auth-tab="login" role="tab" aria-selected="true">تسجيل الدخول</button>
+        <button type="button" class="auth-tab" data-auth-tab="register" role="tab" aria-selected="false">إنشاء حساب</button>
+      </div>
+
+      <form id="form-auth-login" class="auth-form" autocomplete="on">
+        <label>
+          <span>اسم المستخدم</span>
+          <input type="text" name="loginUser" required maxlength="32" autocomplete="username" />
+        </label>
+        <label>
+          <span>كلمة المرور</span>
+          <input type="password" name="loginPass" required maxlength="128" autocomplete="current-password" />
+        </label>
+        <p id="auth-login-hint" class="auth-hint"></p>
+        <button type="submit" class="btn primary auth-submit">دخول</button>
+      </form>
+
+      <form id="form-auth-register" class="auth-form hidden" autocomplete="on">
+        <label>
+          <span>اسم المستخدم</span>
+          <input type="text" name="regUser" required minlength="3" maxlength="32" autocomplete="username" />
+        </label>
+        <label>
+          <span>كلمة المرور</span>
+          <input type="password" name="regPass" required minlength="6" maxlength="128" autocomplete="new-password" />
+        </label>
+        <label>
+          <span>تأكيد كلمة المرور</span>
+          <input type="password" name="regPass2" required minlength="6" maxlength="128" autocomplete="new-password" />
+        </label>
+        <label>
+          <span>الاسم الظاهر في الكلان</span>
+          <input type="text" name="regName" required maxlength="64" placeholder="مثال: أحمد" />
+        </label>
+        <p class="auth-register-note">لا تُختار الرتب عند التسجيل. أول حساب يُنشأ في الموقع يكون مؤسساً تلقائياً؛ باقي الأعضاء تُعيَّن رتبهم من المؤسس أو النائب من قائمة الأعضاء بعد التسجيل.</p>
+        <button type="submit" class="btn primary auth-submit">إنشاء الحساب</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="loading-overlay" class="loading-overlay" hidden>
+    <div class="loading-inner">
+      <div class="loading-logo" aria-hidden="true">
+        <span class="loading-ring"></span>
+        <span class="loading-bolt"></span>
+      </div>
+      <p class="loading-title" dir="ltr">Energy Esport</p>
+      <p class="loading-sub">جاري التحميل…</p>
+      <div class="loading-bar"><span class="loading-bar-fill"></span></div>
+    </div>
+  </div>
+
+  <div id="onboarding-overlay" class="onboarding-overlay" hidden>
+    <div class="onboarding-card card">
+      <p class="onboarding-kicker" dir="ltr">Energy Esport</p>
+      <h2 class="onboarding-h2">قائمة البداية</h2>
+      <p class="onboarding-intro">اطّلع على ترحيب الفريق ورؤيته وأهدافه وقوانينه قبل البدء.</p>
+
+      <div class="onboarding-body">
+        <section class="onboarding-panel active" data-onboarding-step="0" aria-labelledby="ob-title-0">
+          <h3 id="ob-title-0">ترحيب</h3>
+          <div class="onboarding-text">
+            <p>مرحباً بك في <strong dir="ltr">Energy Esport</strong>! نسعد بانضمامك إلى الكلان. معاً نبني بيئة تنافسية محترمة، ونساند بعضنا في التطوّر داخل وخارج اللعبة.</p>
+            <p>استعرض الخطوات التالية لتعرف من نحن، ماذا نريد أن نحقق، وما الذي نتوقعه من كل عضو.</p>
+          </div>
+        </section>
+        <section class="onboarding-panel" data-onboarding-step="1" aria-labelledby="ob-title-1" hidden>
+          <h3 id="ob-title-1">رؤية الفريق</h3>
+          <div class="onboarding-text">
+            <p>نؤمن بفريق يجمع بين <strong>المهارة</strong> و<strong>الروح الرياضية</strong>: نلعب بجد، نتعلّم من الهزائم، ونحتفل بالانتصارات بوضوح واحترام للخصم وللزملاء.</p>
+            <p>رؤيتنا أن نكون وجهاً مألوفاً في المشهد الإلكتروني المحلي والعربي، باسم يُذكر بالاحتراف والانضباط.</p>
+          </div>
+        </section>
+        <section class="onboarding-panel" data-onboarding-step="2" aria-labelledby="ob-title-2" hidden>
+          <h3 id="ob-title-2">أهدافنا</h3>
+          <div class="onboarding-text">
+            <ul class="onboarding-list">
+              <li>تطوير أداء الأعضاء عبر التدريب والمشاركة في الفعاليات والبطولات.</li>
+              <li>تعزيز التواصل بين الأعضاء عبر القنوات الرسمية للكلان.</li>
+              <li>تمثيل اسم Energy Esport بأفضل صورة في كل مشاركة رسمية أو ودّية.</li>
+            </ul>
+            <p class="onboarding-note">يمكن لتفاصيل الأهداف أن تُحدَّث لاحقاً من قبل الإدارة.</p>
+          </div>
+        </section>
+        <section class="onboarding-panel" data-onboarding-step="3" aria-labelledby="ob-title-3" hidden>
+          <h3 id="ob-title-3">القوانين</h3>
+          <div class="onboarding-text">
+            <ul class="onboarding-list onboarding-list-rules">
+              <li>احترام جميع أعضاء الكلان والإدارة؛ بلا مساس أو إهانة أو تحريض.</li>
+              <li>الالتزام بقرارات المؤسس والنائب فيما يخص الفعاليات والتمثيل الرسمي.</li>
+              <li>ممنوع الغش، التهكير، أو أي سلوك يضر بسمعة الفريق أو اللعبة.</li>
+              <li>الحفاظ على سرية معلومات الكلان الداخلية عند الطلب.</li>
+            </ul>
+            <p class="onboarding-note">المخالفة قد تؤدي إلى إنذار أو إزالة من الكلان حسب خطورة الفعل.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="onboarding-dots" role="tablist" aria-label="خطوات البداية">
+        <button type="button" class="onboarding-dot active" data-onboarding-go="0" role="tab" aria-selected="true" aria-label="الخطوة 1"></button>
+        <button type="button" class="onboarding-dot" data-onboarding-go="1" role="tab" aria-selected="false" aria-label="الخطوة 2"></button>
+        <button type="button" class="onboarding-dot" data-onboarding-go="2" role="tab" aria-selected="false" aria-label="الخطوة 3"></button>
+        <button type="button" class="onboarding-dot" data-onboarding-go="3" role="tab" aria-selected="false" aria-label="الخطوة 4"></button>
+      </div>
+
+      <div class="onboarding-actions">
+        <button type="button" class="btn ghost" id="btn-onboarding-prev">السابق</button>
+        <button type="button" class="btn primary" id="btn-onboarding-next">التالي</button>
+        <button type="button" class="btn primary hidden" id="btn-onboarding-enter">دخول الموقع</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-shell" class="app-shell" hidden>
+  <header class="site-header">
+    <div class="brand">
+      <h1 class="sr-only" dir="ltr" lang="en">Energy Esport</h1>
+      <div class="logo-wrap">
+        <svg class="logo-svg" viewBox="0 0 400 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="logo-title">
+          <title id="logo-title">Energy ESPORT</title>
+          <defs>
+            <linearGradient id="logo-grad" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stop-color="#ffb300"/>
+              <stop offset="45%" stop-color="#ff6d00"/>
+              <stop offset="100%" stop-color="#ff1744"/>
+            </linearGradient>
+            <filter id="logo-neon" x="-35%" y="-35%" width="170%" height="170%">
+              <feGaussianBlur stdDeviation="1.2" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <g filter="url(#logo-neon)" fill="url(#logo-grad)">
+            <text x="200" y="58" text-anchor="middle" font-family="Tajawal, system-ui, sans-serif" font-size="54" font-weight="800" font-style="italic">Energy</text>
+            <path d="M38 70 Q200 86 362 66" fill="none" stroke="url(#logo-grad)" stroke-width="4" stroke-linecap="round"/>
+            <text x="200" y="104" text-anchor="middle" font-family="Tajawal, system-ui, sans-serif" font-size="21" font-weight="800" letter-spacing="0.28em">ESPORT</text>
+          </g>
+        </svg>
+      </div>
+      <p class="tagline">كلانك — أعضاؤك — طاقتكم</p>
+    </div>
+    <nav class="nav-tabs" role="tablist">
+      <button type="button" class="tab active" data-panel="home" role="tab" aria-selected="true">الرئيسية</button>
+      <button type="button" class="tab" data-panel="members" role="tab" aria-selected="false">الأعضاء والرتب</button>
+      <button type="button" class="tab" data-panel="channels" role="tab" aria-selected="false">القنوات</button>
+      <button type="button" class="tab" data-panel="events" role="tab" aria-selected="false">الفعاليات</button>
+      <button type="button" class="tab" data-panel="tournament" role="tab" aria-selected="false">البطولة</button>
+      <button type="button" class="tab" data-panel="suggestions" role="tab" aria-selected="false">الاقتراحات</button>
+    </nav>
+  </header>
+
+  <main>
+    <div id="user-bar" class="session-bar card">
+      <div class="session-bar-inner">
+        <span id="user-bar-text" class="user-bar-text"></span>
+        <button type="button" id="btn-logout" class="btn ghost small">خروج</button>
+      </div>
+      <p id="session-msg" class="session-msg"></p>
+      <p id="storage-mode-hint" class="storage-mode-hint" role="status"></p>
+    </div>
+
+    <section id="panel-home" class="panel active" role="tabpanel">
+      <div class="card home-hero">
+        <p class="home-kicker" dir="ltr">Energy Esport</p>
+        <h2 class="home-title">الصفحة الرئيسية</h2>
+        <p class="home-lead">
+          مرحباً بك في لوحة الكلان. من هنا يمكنك الاطلاع بسرعة على أقسام الموقع والانتقال إلى الأعضاء، القنوات، والفعاليات.
+        </p>
+      </div>
+
+      <div class="home-announcements-wrap">
+        <div id="home-announce-admin" class="card home-announce-admin" hidden>
+          <h2 class="home-announce-admin-title">إضافة إعلان</h2>
+          <p class="card-hint admin-add-hint">نشر إعلانات للجميع على الصفحة الرئيسية. <strong class="hint-admin">للمؤسس والنائب فقط.</strong></p>
+          <form id="form-announcement" class="form-stack">
+            <label>
+              <span>عنوان الإعلان</span>
+              <input type="text" name="annTitle" required maxlength="120" placeholder="مثال: موعد البطولة الأسبوعية" />
+            </label>
+            <label>
+              <span>نص الإعلان</span>
+              <textarea name="annBody" rows="4" placeholder="تفاصيل الإعلان..." maxlength="1200" required></textarea>
+            </label>
+            <button type="submit" class="btn primary">نشر الإعلان</button>
+          </form>
+        </div>
+
+        <div class="card home-announcements-board">
+          <h2 class="home-announcements-heading">الإعلانات</h2>
+          <p id="empty-announcements" class="empty-hint hidden">لا توجد إعلانات بعد.</p>
+          <ul id="list-announcements" class="announcements-list" aria-live="polite"></ul>
+        </div>
+      </div>
+
+      <div class="home-grid">
+        <article class="card home-tile">
+          <h3 class="home-tile-title">الأعضاء والرتب</h3>
+          <p class="home-tile-text">قائمة الأعضاء، تعيين الرتب، وإدارة التسجيل (للمؤسس والنائب).</p>
+          <button type="button" class="btn secondary home-jump" data-jump-panel="members">الانتقال للقسم</button>
+        </article>
+        <article class="card home-tile">
+          <h3 class="home-tile-title">القنوات</h3>
+          <p class="home-tile-text">روابط قنوات التواصل والبث الرسمية للفريق.</p>
+          <button type="button" class="btn secondary home-jump" data-jump-panel="channels">الانتقال للقسم</button>
+        </article>
+        <article class="card home-tile">
+          <h3 class="home-tile-title">الفعاليات</h3>
+          <p class="home-tile-text">الفعاليات والبطولات القادمة والسابقة.</p>
+          <button type="button" class="btn secondary home-jump" data-jump-panel="events">الانتقال للقسم</button>
+        </article>
+        <article class="card home-tile">
+          <h3 class="home-tile-title">دخول البطولة</h3>
+          <p class="home-tile-text">عند فتح بطولة من الإدارة يمكنك تقديم طلب انضمام وانتظار الموافقة.</p>
+          <button type="button" class="btn secondary home-jump" data-jump-panel="tournament">الانتقال للقسم</button>
+        </article>
+        <article class="card home-tile">
+          <h3 class="home-tile-title">الاقتراحات</h3>
+          <p class="home-tile-text">شاركنا أفكارك لتحسين الفريق والأنشطة.</p>
+          <button type="button" class="btn secondary home-jump" data-jump-panel="suggestions">الانتقال للقسم</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="panel-members" class="panel" role="tabpanel" hidden>
+      <div id="members-admin-block" class="members-admin-block" hidden>
+        <div class="card">
+          <h2>الرتب المتاحة</h2>
+          <p class="card-hint">إدارة أسماء الرتب في الكلان. <strong class="hint-admin">يظهر هذا القسم للمؤسس ونائب الفريق فقط.</strong></p>
+          <form id="form-add-rank" class="form-inline">
+            <input type="text" name="newRank" placeholder="اسم رتبة جديدة" maxlength="48" />
+            <button type="submit" class="btn secondary">إضافة رتبة</button>
+          </form>
+          <ul id="rank-catalog-list" class="rank-catalog"></ul>
+        </div>
+        <div class="card">
+          <h2>إضافة عضو</h2>
+          <p class="card-hint admin-add-hint">لإضافة عضو يدوياً مع رتبه دون تسجيل حساب. <strong class="hint-admin">للمؤسس والنائب فقط.</strong></p>
+          <form id="form-member" class="form-stack">
+            <label>
+              <span>اسم العضو</span>
+              <input type="text" name="memberName" placeholder="مثال: أحمد" required maxlength="64" />
+            </label>
+            <fieldset class="rank-fieldset">
+              <legend>الرتب <span class="optional">(يمكن اختيار أكثر من رتبة)</span></legend>
+              <div id="member-ranks" class="rank-checkboxes"></div>
+            </fieldset>
+            <button type="submit" class="btn primary">إضافة</button>
+          </form>
+        </div>
+      </div>
+      <div class="card card-members-list">
+        <h2>قائمة الأعضاء</h2>
+        <p class="card-hint member-list-hint">من سجّل حساباً جديداً يظهر هنا بلا رتبة حتى يعيّنها المؤسس أو النائب عبر «تعيين الرتب».</p>
+        <ul id="list-members" class="data-list"></ul>
+        <p id="empty-members" class="empty-hint hidden">لا يوجد أعضاء مسجّلين بعد.</p>
+      </div>
+    </section>
+
+    <dialog id="dialog-edit-ranks" class="dialog-edit-ranks">
+      <div class="card dialog-edit-ranks-inner">
+        <h2 id="edit-ranks-title">تعيين رتب العضو</h2>
+        <p id="edit-ranks-sub" class="card-hint"></p>
+        <div id="edit-ranks-checkboxes" class="rank-checkboxes"></div>
+        <div class="dialog-edit-ranks-actions">
+          <button type="button" class="btn primary" id="btn-save-edit-ranks">حفظ</button>
+          <button type="button" class="btn ghost" id="btn-cancel-edit-ranks">إلغاء</button>
+        </div>
+      </div>
+    </dialog>
+
+    <section id="panel-channels" class="panel" role="tabpanel" hidden>
+      <div id="channels-admin-block" class="members-admin-block" hidden>
+        <div class="card">
+          <h2>إضافة قناة</h2>
+          <p class="card-hint admin-add-hint">يظهر هذا القسم للمؤسس ونائب الفريق فقط.</p>
+          <form id="form-channel" class="form-row">
+            <label>
+              <span>اسم القناة</span>
+              <input type="text" name="channelName" placeholder="مثال: قناة الديسكورد" required maxlength="80" />
+            </label>
+            <label>
+              <span>رابط (اختياري)</span>
+              <input type="url" name="channelUrl" placeholder="https://" />
+            </label>
+            <button type="submit" class="btn primary">إضافة</button>
+          </form>
+        </div>
+      </div>
+      <div class="card card-members-list">
+        <h2>قائمة القنوات</h2>
+        <ul id="list-channels" class="data-list"></ul>
+        <p id="empty-channels" class="empty-hint hidden">لا توجد قنوات مسجّلة.</p>
+      </div>
+    </section>
+
+    <section id="panel-events" class="panel" role="tabpanel" hidden>
+      <div id="events-admin-block" class="members-admin-block" hidden>
+        <div class="card">
+          <h2>إضافة فعالية</h2>
+          <p class="card-hint admin-add-hint">يظهر هذا القسم للمؤسس ونائب الفريق فقط.</p>
+          <form id="form-event" class="form-stack">
+            <label>
+              <span>عنوان الفعالية</span>
+              <input type="text" name="eventTitle" placeholder="مثال: بطولة أسبوعية" required maxlength="120" />
+            </label>
+            <label>
+              <span>التاريخ والوقت</span>
+              <input type="datetime-local" name="eventWhen" required />
+            </label>
+            <label>
+              <span>وصف مختصر</span>
+              <textarea name="eventDesc" rows="3" placeholder="تفاصيل الفعالية..." maxlength="500"></textarea>
+            </label>
+            <button type="submit" class="btn primary">حفظ الفعالية</button>
+          </form>
+        </div>
+      </div>
+      <div class="card card-members-list">
+        <h2>الفعاليات القادمة والسابقة</h2>
+        <ul id="list-events" class="data-list events"></ul>
+        <p id="empty-events" class="empty-hint hidden">لا توجد فعاليات بعد.</p>
+      </div>
+    </section>
+
+    <section id="panel-tournament" class="panel" role="tabpanel" hidden>
+      <div id="tournament-admin-block" class="members-admin-block" hidden>
+        <div class="card">
+          <h2>إدارة البطولة</h2>
+          <p class="card-hint">فتح بطولة واستقبال طلبات الانضمام أو إنهاؤها. <strong class="hint-admin">للمؤسس والنائب فقط.</strong></p>
+          <div id="wrap-tournament-create">
+            <form id="form-tournament-create" class="form-stack">
+              <label>
+                <span>اسم البطولة</span>
+                <input type="text" name="tournamentTitle" required maxlength="120" placeholder="مثال: بطولة الأسبوع" />
+              </label>
+              <label>
+                <span>الوصف والشروط</span>
+                <textarea name="tournamentDesc" rows="4" maxlength="2000" placeholder="تفاصيل البطولة وشروط المشاركة…"></textarea>
+              </label>
+              <button type="submit" class="btn primary">فتح البطولة واستقبال الطلبات</button>
+            </form>
+          </div>
+          <div id="wrap-tournament-active-admin" hidden>
+            <p class="tournament-summary"><strong id="tournament-admin-title"></strong></p>
+            <p id="tournament-admin-desc" class="sub tournament-desc-block"></p>
+            <button type="button" id="btn-tournament-close" class="btn danger">إنهاء البطولة وحذف الطلبات</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>دخول البطولة</h2>
+        <div id="tournament-public-root"></div>
+      </div>
+      <div id="tournament-apps-admin-wrap" class="card" hidden>
+        <h2>قائمة طلبات الانضمام</h2>
+        <p class="card-hint">مراجعة الطلبات وقبولها أو رفضها.</p>
+        <ul id="list-tournament-apps" class="data-list tournament-apps"></ul>
+        <p id="empty-tournament-apps" class="empty-hint hidden">لا توجد طلبات.</p>
+      </div>
+    </section>
+
+    <section id="panel-suggestions" class="panel" role="tabpanel" hidden>
+      <div class="card">
+        <h2>تقديم اقتراح</h2>
+        <p class="card-hint">سجّل الدخول لإرسال اقتراح يظهر في القائمة أدناه.</p>
+        <form id="form-suggestion" class="form-stack">
+          <label>
+            <span>نص الاقتراح</span>
+            <textarea name="suggestionText" rows="4" maxlength="1200" required placeholder="اكتب اقتراحك هنا…"></textarea>
+          </label>
+          <button type="submit" class="btn primary">إرسال الاقتراح</button>
+        </form>
+      </div>
+      <div class="card card-members-list">
+        <h2>قائمة الاقتراحات</h2>
+        <ul id="list-suggestions" class="data-list suggestions-list"></ul>
+        <p id="empty-suggestions" class="empty-hint hidden">لا توجد اقتراحات بعد.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span class="footer-brand" dir="ltr" lang="en">Energy Esport</span>
+    <button type="button" id="btn-reset" class="btn ghost small">مسح كل البيانات المحلية</button>
+  </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

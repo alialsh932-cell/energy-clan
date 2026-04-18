@@ -1,0 +1,33 @@
+# تشغيل محلي: من مجلد المشروع نفّذ: docker compose up --build
+# الموقع: http://localhost:8080
+# MySQL: المنفذ 3306 على الجهاز (HeidiSQL: 127.0.0.1، root، كلمة المرور كما في MYSQL_ROOT_PASSWORD)
+
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+    environment:
+      ENERGY_DB_HOST: db
+      ENERGY_DB_PORT: 3306
+      ENERGY_DB_NAME: energy_clan
+      ENERGY_DB_USER: root
+      ENERGY_DB_PASS: energy_clan_root
+
+  db:
+    image: mariadb:11
+    environment:
+      MYSQL_ROOT_PASSWORD: energy_clan_root
+      MYSQL_DATABASE: energy_clan
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - energy_clan_db:/var/lib/mysql
+
+volumes:
+  energy_clan_db:
